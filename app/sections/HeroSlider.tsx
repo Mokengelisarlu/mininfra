@@ -1,77 +1,29 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 
-interface HeroSlide {
-  _id: string;
-  title?: string;
-  image: string;
-  alt?: string;
-}
-
-interface Props {
-  slides?: HeroSlide[];
-}
-
-const defaultSlides: HeroSlide[] = [
-  { _id: "1", image: "/images/hero/hero01.jpg", alt: "Pont moderne sur le fleuve" },
-  { _id: "2", image: "/images/hero/hero2.jpg", alt: "Nouvelle route asphaltée" },
-  { _id: "3", image: "/images/hero/hero3.jpg", alt: "Chantier de construction" },
-  { _id: "4", image: "/images/hero/hero-road.jpg", alt: "Infrastructure routière provinciale" },
-  { _id: "5", image: "/images/hero/news-road.jpg", alt: "Projet de désenclavement" },
-];
-
-export default function HeroSlider({ slides }: Props) {
-  const heroSlides = slides?.length ? slides : defaultSlides;
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((p) => (p + 1) % heroSlides.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentSlide((p) => (p - 1 + heroSlides.length) % heroSlides.length);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(nextSlide, 6000);
-    return () => clearInterval(interval);
-  }, [nextSlide]);
-
+export default function HeroSlider() {
   return (
-    <section className="relative h-[80vh] min-h-[600px] w-full overflow-hidden bg-gray-900 lg:h-[85vh]">
+    <section className="relative h-[80vh] min-h-[600px] w-full overflow-hidden lg:h-[85vh]">
 
-      {/* BACKGROUND IMAGES — Ken Burns slow zoom */}
-      {heroSlides.map((slide, i) => (
-        <div
-          key={i}
-          className={`absolute inset-0 transition-opacity duration-1000 ${
-            currentSlide === i ? "opacity-100 z-10" : "opacity-0 z-0"
-          }`}
-        >
-          <img
-            src={slide.image}
-            alt={slide.alt}
-            loading="lazy"
-            className={`h-full w-full object-cover ${
-              currentSlide === i ? "animate-[heroZoom_25s_ease-out_forwards]" : ""
-            }`}
-          />
-        </div>
-      ))}
+      {/* SINGLE BACKGROUND IMAGE */}
+      <div className="absolute inset-0 z-0">
+        <img loading="lazy"
+          src="/images/hero/hero01.jpg"
+          alt="Infrastructure du Haut-Katanga"
+          className="h-full w-full object-cover"
+        />
+      </div>
 
-      {/* CONSTANT OVERLAY — dark on left for text, transparent on right for landscape */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/45 via-black/10 to-transparent" />
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+      {/* DARK GREEN OVERLAY */}
+      <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0d3b1f]/80 via-[#0d3b1f]/30 to-transparent" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0d3b1f]/70 via-transparent to-transparent" />
+      <div className="absolute inset-0 z-[15] bg-[#0d3b1f]/25" />
 
-      {/* THIN OVERLAY — full-width for readability */}
-      <div className="absolute inset-0 z-[15] bg-black/20" />
-
-      {/* STATIC OVERLAY — centered layout */}
+      {/* CONTENT */}
       <div className="absolute inset-0 z-20 mx-auto flex max-w-7xl flex-col justify-end gap-16 px-4 md:px-8 md:gap-24">
 
-        {/* MINISTRY HEADER — centered */}
+        {/* MINISTRY HEADER */}
         <div className="animate-[fadeIn_1s_ease-out_forwards] pt-24 opacity-0 md:pt-28">
           <Link href="/" className="flex flex-col items-center gap-4 md:gap-5">
             <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-white/90 p-0.5 shadow-sm md:h-20 md:w-20">
@@ -100,15 +52,12 @@ export default function HeroSlider({ slides }: Props) {
           </Link>
         </div>
 
-        {/* HERO CONTENT — title + CTA at bottom */}
+        {/* HERO TITLE + CTA */}
         <div className="pb-16 md:pb-20 lg:pb-24">
-
-          {/* TITLE — fade in + upward motion */}
           <h1 className="mx-auto max-w-2xl text-center animate-[fadeInUp_0.8s_ease-out_forwards] font-title text-[1.25rem] font-bold leading-[1.1] tracking-tight text-[#f5f2eb] opacity-0 md:text-[1.75rem] lg:text-[2.5rem]">
             <span className="text-[70%]">«</span> Ensemble, bâtissons le<br />Haut-Katanga de demain <span className="text-[70%]">»</span>
           </h1>
 
-          {/* ACTION BUTTONS — centered */}
           <div className="mt-12 flex items-center justify-center md:mt-14">
             <div className="flex items-center">
               <div className="h-px w-12 bg-white/40" />
@@ -128,27 +77,7 @@ export default function HeroSlider({ slides }: Props) {
         </div>
       </div>
 
-      {/* SLIDE CONTROLS */}
-      <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
-        {heroSlides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrentSlide(i)}
-            className={`h-1.5 transition-all ${
-              currentSlide === i
-                ? "w-8 bg-[#f5f2eb]"
-                : "w-4 bg-white/30 hover:bg-white/60"
-            }`}
-            aria-label={`Slide ${i + 1}`}
-          />
-        ))}
-      </div>
-
       <style>{`
-        @keyframes heroZoom {
-          from { transform: scale(1); }
-          to { transform: scale(1.04); }
-        }
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(20px); }
           to { opacity: 1; transform: translateY(0); }

@@ -70,14 +70,13 @@ export default function CabinetContent({ cabinetMembers }: Props) {
   return (
     <div className="min-h-screen bg-canvas-light font-body text-ink">
       <main className="pb-24">
-        {/* Hero — dark green */}
-        <section className="relative overflow-hidden bg-canvas-green py-24 text-center text-white">
-          <div className="absolute inset-0 bg-black/60" />
-          <div className="relative z-10 mx-auto max-w-4xl px-4 animate-fade-in pt-14">
-            <h1 className="typography-display-lg text-on-dark mb-4">
+        {/* Hero */}
+        <section className="relative text-center py-12">
+          <div className="relative z-10 mx-auto max-w-4xl px-4">
+            <h1 className="typography-display-lg text-ink mb-4">
               Le <span className="text-green">Cabinet</span> du Ministre
             </h1>
-            <p className="mx-auto max-w-2xl text-on-dark/70 typography-body-md">
+            <p className="mx-auto max-w-2xl text-body-light typography-body-md">
               Découvrez l&apos;organisation, les conseillers et l&apos;équipe
               d&apos;appui technique du Cabinet du Ministre Provincial.
             </p>

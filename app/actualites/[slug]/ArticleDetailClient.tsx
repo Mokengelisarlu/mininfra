@@ -13,16 +13,6 @@ import {
   Newspaper,
 } from "lucide-react";
 
-interface RelatedArticle {
-  _id: string;
-  title: string;
-  slug?: { current: string };
-  excerpt?: string;
-  category?: string;
-  image?: string;
-  date?: string;
-}
-
 interface Article {
   _id: string;
   title: string;
@@ -37,11 +27,21 @@ interface Article {
   videoUrl?: string;
   author?: { name: string };
   body?: PortableTextBlock[];
-  relatedNews?: RelatedArticle[];
+}
+
+interface SidebarItem {
+  _id: string;
+  title: string;
+  slug?: { current: string };
+  excerpt?: string;
+  category?: string;
+  image?: string;
+  date?: string;
 }
 
 interface Props {
   article: Article;
+  sidebarItems: SidebarItem[];
 }
 
 const categoryColors: Record<string, string> = {
@@ -62,120 +62,100 @@ function formatDate(dateStr?: string) {
   });
 }
 
-export default function ArticleDetailClient({ article }: Props) {
+export default function ArticleDetailClient({ article, sidebarItems }: Props) {
   const categoryClass = categoryColors[article.category || ""] || "bg-surface-soft text-ink";
 
   return (
     <div className="min-h-screen bg-canvas-light font-body text-ink">
       <main className="pb-24">
-        {/* Hero image */}
-        <section className="relative bg-canvas-dark overflow-hidden">
-          <div className="relative h-[50vh] min-h-[400px] max-h-[600px]">
-            {article.image ? (
-              <img
-                src={article.image}
-                alt={article.title}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="h-full w-full flex items-center justify-center bg-surface-dark-elevated">
-                <Newspaper size={80} className="text-on-dark/20" />
-              </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        {/* Content grid + Sidebar */}
+        <section className="mx-auto max-w-7xl px-4 pt-10">
+          <Link
+            href="/actualites"
+            className="inline-flex items-center gap-2 typography-body-sm font-bold text-mute-light transition-all duration-200 hover:text-green hover:gap-3 mb-6"
+          >
+            <ArrowLeft size={16} />
+            Retour aux actualités
+          </Link>
 
-            {/* Content overlay */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 lg:p-16">
-              <div className="mx-auto max-w-5xl">
-                <Link
-                  href="/actualites"
-                  className="inline-flex items-center gap-2 typography-body-sm font-bold text-on-dark/70 transition-all duration-200 hover:text-green hover:gap-3 mb-6"
-                >
-                  <ArrowLeft size={16} />
-                  Retour aux actualités
-                </Link>
-
-                <div className="flex flex-wrap items-center gap-3 mb-4">
-                  {article.category && (
-                    <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${categoryClass}`}>
-                      {article.category}
-                    </span>
-                  )}
-                  {article.type && (
-                    <span className="rounded-full bg-on-dark/10 px-3 py-1 text-xs font-bold text-on-dark uppercase tracking-wider">
-                      {article.type}
-                    </span>
-                  )}
-                </div>
-
-                <h1 className="typography-display-lg text-on-dark mb-4">
-                  {article.title}
-                </h1>
-
-                <div className="flex flex-wrap items-center gap-4 text-on-dark/70 typography-body-sm">
-                  {article.date && (
-                    <div className="flex items-center gap-1.5">
-                      <Calendar size={16} className="text-green" />
-                      <time dateTime={article.date}>{formatDate(article.date)}</time>
-                    </div>
-                  )}
-                  {article.readTime && (
-                    <div className="flex items-center gap-1.5">
-                      <Clock size={16} className="text-green" />
-                      <span>{article.readTime}</span>
-                    </div>
-                  )}
-                  {article.author?.name && (
-                    <div className="flex items-center gap-1.5">
-                      <User size={16} className="text-green" />
-                      <span>{article.author.name}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Content */}
-        <section className="mx-auto max-w-5xl px-4 py-12">
           <div className="grid gap-10 lg:grid-cols-3">
-            {/* Main content */}
+            {/* Main column */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Excerpt */}
-              {article.excerpt && (
-                <div className="rounded-2xl bg-white p-8 shadow-md border border-hairline-light">
-                  <p className="typography-body-lg text-ink leading-relaxed italic">
-                    {article.excerpt}
-                  </p>
-                </div>
-              )}
+              <div className="flex flex-wrap items-center gap-3 mb-2">
+                {article.category && (
+                  <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${categoryClass}`}>
+                    {article.category}
+                  </span>
+                )}
+                {article.type && (
+                  <span className="rounded-full bg-ink/5 px-3 py-1 text-xs font-bold text-mute-light uppercase tracking-wider">
+                    {article.type}
+                  </span>
+                )}
+              </div>
 
-              {/* Video */}
-              {article.videoUrl && (
-                <div className="rounded-2xl bg-white p-8 shadow-md border border-hairline-light">
-                  <h2 className="typography-heading-lg text-ink mb-4 border-l-4 border-green pl-4">
-                    Vidéo
-                  </h2>
+              <h1 className="typography-display-lg text-ink">
+                {article.title}
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-5 text-mute-light typography-body-sm pb-8 border-b border-hairline-light">
+                {article.date && (
+                  <div className="flex items-center gap-1.5">
+                    <Calendar size={16} className="text-green" />
+                    <time dateTime={article.date}>{formatDate(article.date)}</time>
+                  </div>
+                )}
+                {article.readTime && (
+                  <div className="flex items-center gap-1.5">
+                    <Clock size={16} className="text-green" />
+                    <span>{article.readTime}</span>
+                  </div>
+                )}
+                {article.author?.name && (
+                  <div className="flex items-center gap-1.5">
+                    <User size={16} className="text-green" />
+                    <span>{article.author.name}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Featured image or video */}
+              {article.type === "video" && article.videoUrl ? (
+                <div className="rounded-2xl overflow-hidden border border-hairline-light">
                   <div className="relative w-full aspect-video">
                     <iframe
                       src={article.videoUrl}
                       title={article.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
-                      className="absolute inset-0 h-full w-full rounded-xl"
+                      className="absolute inset-0 h-full w-full"
                     />
                   </div>
                 </div>
+              ) : article.image ? (
+                <div className="rounded-2xl overflow-hidden border border-hairline-light">
+                  <img loading="lazy"
+                    src={article.image}
+                    alt={article.title}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="w-full h-[40vh] flex items-center justify-center bg-surface-soft rounded-2xl border border-hairline-light">
+                  <Newspaper size={64} className="text-ink/10" />
+                </div>
+              )}
+
+              {/* Excerpt */}
+              {article.excerpt && (
+                <p className="typography-body-lg text-body-light leading-relaxed italic">
+                  {article.excerpt}
+                </p>
               )}
 
               {/* Body */}
               {article.body && article.body.length > 0 && (
-                <div className="rounded-2xl bg-white p-8 shadow-md border border-hairline-light">
-                  <h2 className="typography-heading-lg text-ink mb-6 border-l-4 border-green pl-4">
-                    Contenu
-                  </h2>
-                  <div className="typography-body-md text-body-light leading-relaxed">
+                <div className="typography-body-md text-body-light leading-relaxed">
                     <PortableText
                       value={article.body}
                       components={{
@@ -214,102 +194,28 @@ export default function ArticleDetailClient({ article }: Props) {
                       }}
                     />
                   </div>
-                </div>
               )}
             </div>
 
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Info card */}
+            {/* Right sidebar */}
+            <aside className="space-y-6">
               <div className="rounded-2xl bg-white p-6 shadow-md border border-hairline-light sticky top-24">
-                <h3 className="typography-heading-md text-ink mb-5 pb-3 border-b border-hairline-light">
-                  Informations
+                <h3 className="typography-heading-md text-ink mb-2 pb-3 border-b border-hairline-light">
+                  À ne pas manquer
                 </h3>
-                <div className="space-y-4">
-                  {/* Category */}
-                  {article.category && (
-                    <div className="flex items-center gap-3">
-                      <div className="h-9 w-9 rounded-lg bg-green/10 flex items-center justify-center shrink-0">
-                        <Newspaper size={16} className="text-green" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-mute-light uppercase tracking-wider">Catégorie</p>
-                        <p className="typography-body-sm font-medium text-ink">{article.category}</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Date */}
-                  {article.date && (
-                    <div className="flex items-center gap-3">
-                      <div className="h-9 w-9 rounded-lg bg-green/10 flex items-center justify-center shrink-0">
-                        <Calendar size={16} className="text-green" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-mute-light uppercase tracking-wider">Date</p>
-                        <p className="typography-body-sm font-medium text-ink">{formatDate(article.date)}</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Read time */}
-                  {article.readTime && (
-                    <div className="flex items-center gap-3">
-                      <div className="h-9 w-9 rounded-lg bg-green/10 flex items-center justify-center shrink-0">
-                        <Clock size={16} className="text-green" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-mute-light uppercase tracking-wider">Durée de lecture</p>
-                        <p className="typography-body-sm font-medium text-ink">{article.readTime}</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Author */}
-                  {article.author?.name && (
-                    <div className="flex items-center gap-3">
-                      <div className="h-9 w-9 rounded-lg bg-green/10 flex items-center justify-center shrink-0">
-                        <User size={16} className="text-green" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-mute-light uppercase tracking-wider">Auteur</p>
-                        <p className="typography-body-sm font-medium text-ink">{article.author.name}</p>
-                      </div>
-                    </div>
+                <div className="space-y-4 mt-4">
+                  {sidebarItems.length > 0 ? (
+                    sidebarItems.map((item) => (
+                      <RelatedSidebarCard key={item._id} article={item} />
+                    ))
+                  ) : (
+                    <p className="typography-body-sm text-mute-light">Aucune actualité similaire.</p>
                   )}
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </section>
-
-        {/* Related articles */}
-        {article.relatedNews && article.relatedNews.length > 0 && (
-          <section className="bg-surface-soft">
-            <div className="section-spacing">
-              <div className="content-container">
-                <div className="text-center mb-12">
-                  <h2 className="typography-heading-xl text-ink mb-3">
-                    Actualités similaires
-                  </h2>
-                  <div className="flex justify-center gap-2 mb-4">
-                    <div className="w-12 h-0.5 bg-green rounded-full" />
-                    <div className="w-3 h-0.5 bg-green/50 rounded-full" />
-                  </div>
-                  <p className="max-w-2xl mx-auto typography-body-sm text-body-light">
-                    Découvrez d&apos;autres actualités du ministère
-                  </p>
-                </div>
-
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {article.relatedNews.map((ra) => (
-                    <RelatedCard key={ra._id} article={ra} />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
       </main>
 
       <Footer />
@@ -317,12 +223,12 @@ export default function ArticleDetailClient({ article }: Props) {
   );
 }
 
-function RelatedCard({ article }: { article: RelatedArticle }) {
+function RelatedSidebarCard({ article }: { article: SidebarItem }) {
   const categoryClass = categoryColors[article.category || ""] || "bg-surface-soft text-ink";
 
   const content = (
-    <div className="group rounded-2xl bg-white border border-hairline-light overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-black/10 hover:-translate-y-1 h-full">
-      <div className="relative h-40 overflow-hidden">
+    <div className="group flex gap-3 items-start">
+      <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0">
         {article.image ? (
           <img
             src={article.image}
@@ -332,32 +238,24 @@ function RelatedCard({ article }: { article: RelatedArticle }) {
           />
         ) : (
           <div className="h-full w-full flex items-center justify-center bg-surface-soft">
-            <Newspaper size={32} className="text-ink/20" />
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-        {article.category && (
-          <div className="absolute top-3 right-3">
-            <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${categoryClass}`}>
-              {article.category}
-            </span>
+            <Newspaper size={20} className="text-ink/20" />
           </div>
         )}
       </div>
-      <div className="p-5">
+      <div className="flex-1 min-w-0">
+        {article.category && (
+          <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider mb-1 ${categoryClass}`}>
+            {article.category}
+          </span>
+        )}
+        <h4 className="typography-body-sm font-medium text-ink leading-snug line-clamp-2 group-hover:text-green transition-colors">
+          {article.title}
+        </h4>
         {article.date && (
-          <div className="flex items-center gap-1 text-xs text-mute-light mb-2">
-            <Calendar size={12} />
+          <div className="flex items-center gap-1 text-xs text-mute-light mt-1">
+            <Calendar size={10} />
             <time dateTime={article.date}>{formatDate(article.date)}</time>
           </div>
-        )}
-        <h3 className="typography-body-md font-medium text-ink leading-snug line-clamp-2">
-          {article.title}
-        </h3>
-        {article.excerpt && (
-          <p className="mt-2 typography-body-sm text-body-light line-clamp-2">
-            {article.excerpt}
-          </p>
         )}
       </div>
     </div>
@@ -365,7 +263,7 @@ function RelatedCard({ article }: { article: RelatedArticle }) {
 
   if (article.slug?.current) {
     return (
-      <Link href={`/actualites/${article.slug.current}`} className="block">
+      <Link href={`/actualites/${article.slug.current}`} className="block pb-3 border-b border-hairline-light last:border-0 last:pb-0">
         {content}
       </Link>
     );

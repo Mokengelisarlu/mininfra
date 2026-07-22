@@ -49,12 +49,23 @@ export default function LatestUpdates({ video, news }: Props) {
   return (
     <section
       ref={sectionRef}
-      className="section-spacing"
-      style={{ background: "linear-gradient(135deg, #0a1a0f 0%, #121314 50%, #0a1a0f 100%)" }}
+      className="section-spacing relative overflow-hidden"
       aria-label="Dernières mises à jour"
     >
+      {/* Background image */}
+      <div className="absolute inset-0 z-0">
+        <img loading="lazy"
+          src="/images/hero/hero01.jpg"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+      </div>
+
+      {/* Dark green overlay */}
+      <div className="absolute inset-0 z-[1] bg-[#0d3b1f]/85" />
+
       <div
-        className={`content-container transition-all duration-700 ${
+        className={`content-container relative z-10 transition-all duration-700 ${
           isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
         }`}
       >

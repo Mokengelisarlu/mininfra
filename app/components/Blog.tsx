@@ -9,7 +9,6 @@ import {
   Download,
   Play,
 } from "lucide-react";
-import { urlFor } from "@/sanity/lib/image";
 
 interface Post {
   _id: string;
@@ -18,7 +17,7 @@ interface Post {
   excerpt?: string;
   category?: string;
   type?: string;
-  mainImage?: { asset: unknown; alt?: string };
+  image?: string;
   publishedAt?: string;
   readTime?: string;
   isFeatured?: boolean;
@@ -58,10 +57,10 @@ export default function Blog({ posts }: Props) {
                     <article key={post._id} className="group overflow-hidden rounded-2xl bg-canvas-light shadow-md transition hover:shadow-xl">
                       <div className="relative h-44 overflow-hidden">
                         <Link href={`/actualites/${post.slug?.current}`} className="block h-full w-full">
-                          {post.mainImage ? (
+                          {post.image ? (
                             <img
-                              src={urlFor(post.mainImage).width(600).height(340).url()}
-                              alt={post.mainImage.alt || post.title}
+                              src={post.image}
+                              alt={post.title}
                               loading="lazy"
                               className="h-full w-full object-cover transition-transform group-hover:scale-105"
                             />

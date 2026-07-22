@@ -165,7 +165,7 @@ export default function ActualitesPageClient({ newsItems }: Props) {
                   {newsItems.filter(n => !n.isFeatured).slice(0,2).map((item) => (
                     <Link key={item._id} href={`/actualites/${item.slug?.current || item._id}`} className="group flex gap-4 items-start">
                       <div className="w-24 h-20 flex-shrink-0 overflow-hidden rounded-md bg-gray-100">
-                        <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                        <img loading="lazy" src={item.image} alt={item.title} className="w-full h-full object-cover" />
                       </div>
                       <div>
                         <h3 className="text-base font-semibold text-gray-900 group-hover:text-drc-blue">{item.title}</h3>
@@ -255,7 +255,7 @@ export default function ActualitesPageClient({ newsItems }: Props) {
                     <li key={item._id}>
                       <Link href={`/actualites/${item.slug?.current || item._id}`} className="flex items-start gap-3">
                         <div className="w-16 h-12 overflow-hidden rounded-md bg-gray-100">
-                          <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                          <img loading="lazy" src={item.image} alt={item.title} className="w-full h-full object-cover" />
                         </div>
                         <div>
                           <h5 className="text-sm font-semibold text-gray-900 leading-snug">{item.title}</h5>
