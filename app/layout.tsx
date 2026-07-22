@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: "Ministère des Infrastructures",
   description:
     "Le Ministère des Infrastructures modernise et développe les infrastructures nationales pour un développement durable et inclusif.",
+  icons: {
+    icon: "/images/logo-HK.png",
+  },
 };
 
 export default function RootLayout({
