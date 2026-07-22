@@ -1,6 +1,7 @@
 "use client";
 
 import { PortableText, type PortableTextBlock } from "@portabletext/react";
+import ScrollReveal from "./ScrollReveal";
 
 interface EditorialProps {
   portrait?: { url: string; alt?: string } | null;
@@ -43,11 +44,11 @@ export default function MotDuMinistre({
   return (
     <section
       id="mot-du-ministre"
-      className="bg-canvas-light py-24 px-4 overflow-hidden"
+      className="bg-canvas-light py-24 px-4 overflow-hidden snap-start"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col lg:flex-row items-center justify-center gap-10">
-          <div className="relative shrink-0 text-center lg:text-left">
+          <ScrollReveal className="shrink-0 text-center lg:text-left" delay={0}>
             <div className="relative overflow-hidden rounded-[2.5rem] border-8 border-surface-soft shadow-2xl lg:h-[520px] lg:w-[420px]">
               <img
                 src={portraitUrl}
@@ -57,9 +58,9 @@ export default function MotDuMinistre({
               />
             </div>
             <div className="absolute -left-12 -top-12 h-64 w-64 rounded-full bg-green/5 blur-3xl" />
-          </div>
+          </ScrollReveal>
 
-          <div className="relative max-w-xl">
+          <ScrollReveal className="relative max-w-xl" delay={150}>
             <span className="mb-4 inline-block rounded-full bg-green/10 px-4 py-1.5 typography-caption-sm font-bold uppercase tracking-widest text-green">
               Vision &amp; Leadership
             </span>
@@ -109,7 +110,7 @@ export default function MotDuMinistre({
                 {title}
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

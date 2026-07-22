@@ -9,6 +9,7 @@ import {
   Download,
   Play,
 } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 interface Post {
   _id: string;
@@ -33,12 +34,13 @@ export default function Blog({ posts }: Props) {
   const displayPosts = posts?.length ? posts : [];
 
   return (
-    <section className="bg-surface-soft py-16 px-4">
+    <section className="bg-surface-soft py-16 px-4 snap-start">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-16">
-            <div>
-              <div className="mb-8 flex items-end justify-between">
+            <ScrollReveal delay={0}>
+              <div>
+                <div className="mb-8 flex items-end justify-between">
                 <div>
                   <span className="mb-2 inline-block rounded-full bg-green/10 px-3 py-1 typography-caption-sm font-semibold uppercase tracking-widest text-green">
                     Actualités
@@ -122,9 +124,11 @@ export default function Blog({ posts }: Props) {
                 </div>
               )}
             </div>
+            </ScrollReveal>
           </div>
 
           <div className="space-y-8">
+            <ScrollReveal delay={150}>
             <div className="rounded-3xl border border-hairline-light bg-canvas-light p-6">
               <div className="mb-6 flex items-center gap-2 border-b border-hairline-light pb-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-soft text-green border border-hairline-light">
@@ -203,6 +207,7 @@ export default function Blog({ posts }: Props) {
                 Voir tous les documents
               </Link>
             </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

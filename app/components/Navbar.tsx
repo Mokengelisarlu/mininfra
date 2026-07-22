@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { navLinks as defaultNavLinks } from "@/lib/navLinks";
 
 interface NavItem {
@@ -37,6 +37,20 @@ const Navbar: React.FC<NavbarProps> = ({
   const mobileMenuOpen = mobileMenuOpenProp ?? internalMobileOpen;
   const setMobileMenuOpen = setMobileMenuOpenProp || setInternalMobileOpen;
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+  const [isSticky, setIsSticky] = useState(false);
+
+  useEffect(() => {
+    const checkSticky = () => {
+      if (navRef.current) {
+        setIsSticky(navRef.current.getBoundingClientRect().top <= 0);
+      }
+    };
+
+    window.addEventListener("scroll", checkSticky, { passive: true });
+    checkSticky();
+    return () => window.removeEventListener("scroll", checkSticky);
+  }, []);
 
   if (pathname.startsWith("/studio")) return null;
   const [expandedMobileMenu, setExpandedMobileMenu] = useState<string | null>(null);
@@ -52,13 +66,32 @@ const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <nav className={
+    <nav ref={navRef} className={
       floating
         ? "absolute left-1/2 top-0 z-50 mt-4 w-[calc(100%-2rem)] -translate-x-1/2 rounded-xl border border-drc-blue-dark bg-green-700 shadow-lg shadow-gray-200/50 md:w-[calc(100%-4rem)] max-w-[1450px]"
         : "sticky top-0 z-50 w-full border-b border-drc-blue-dark bg-green-700 shadow-sm"
     }>
       {/* Desktop nav */}
       <div className="flex w-full items-center px-4">
+        {/* Sticky logo */}
+        <Link
+          href="/"
+          className={`pointer-events-auto absolute left-4 flex items-center gap-2 transition-all duration-300 lg:pointer-events-none ${
+            isSticky
+              ? "translate-x-0 opacity-100"
+              : "-translate-x-4 opacity-0 lg:hidden"
+          }`}
+        >
+          <img
+            src="/images/logo-HK.png"
+            alt="Logo"
+            className="h-8 w-8 shrink-0 rounded-full bg-white/90 p-0.5 shadow ring-1 ring-white/40"
+          />
+          <span className="whitespace-nowrap text-xs font-bold uppercase tracking-wide text-white md:text-sm">
+            Ministère des Infrastructures
+          </span>
+        </Link>
+
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className={`ml-auto flex items-center gap-2 rounded-lg p-2 transition lg:hidden ${

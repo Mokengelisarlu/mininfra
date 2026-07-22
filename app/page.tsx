@@ -110,7 +110,7 @@ export default async function Home() {
   const settings = (settingsResult.data || {}) as Settings;
 
   return (
-    <div className="min-h-screen bg-canvas-light font-body text-ink">
+    <div className="min-h-screen bg-canvas-light font-body text-ink snap-y snap-proximity scroll-p-20">
       <LatestUpdates news={posts.slice(0, 3)} />
       <MotDuMinistre
         portrait={settings.editorialPortrait}

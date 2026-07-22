@@ -53,14 +53,14 @@ const Header: React.FC = () => {
 
   return (
     <header
-      className="relative flex items-center overflow-hidden bg-cover bg-center bg-no-repeat min-h-[180px] md:min-h-[220px]"
+      className="relative flex items-center overflow-hidden bg-cover bg-center bg-no-repeat min-h-[100px] md:min-h-[220px]"
       style={{ backgroundImage: `url('${bgImage}')` }}
     >
       <div className="absolute inset-0 bg-black/50" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/45" />
       <div className="relative mx-auto flex max-w-7xl items-center px-4 py-4 md:px-8 md:py-6">
-        <Link href="/" className="flex flex-col items-center gap-3 text-white md:flex-row md:items-center">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/90 p-1 shadow-lg ring-1 ring-white/40 md:h-20 md:w-20">
+        <Link href="/" className="flex flex-row items-center gap-2 text-white md:gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/90 p-1 shadow-lg ring-1 ring-white/40 md:h-20 md:w-20">
             <img
               src={logoSrc}
               alt={logoAlt}
@@ -68,18 +68,18 @@ const Header: React.FC = () => {
               className="h-full w-full object-contain"
             />
           </div>
-          <div className="hidden h-20 w-0.5 bg-white/40 md:block md:h-24" />
-          <div className="flex flex-col items-start gap-0.5 font-title tracking-tight text-white">
-            <span className="text-[10px] uppercase tracking-[0.22em] text-white/80 md:text-[11px]">
+          <div className="h-12 w-0.5 shrink-0 bg-white/40 md:h-24" />
+          <div className="flex min-w-0 flex-col items-start gap-0 font-title tracking-tight text-white md:gap-0.5">
+            <span className="text-[8px] uppercase tracking-[0.22em] text-white/80 md:text-[11px]">
               {province}
             </span>
-            <span className="text-xl font-bold uppercase leading-tight md:text-2xl">
+            <span className="text-sm font-bold uppercase leading-tight md:text-2xl">
               {title}
             </span>
-            <span className="text-sm font-semibold uppercase leading-snug text-white/90 md:text-base">
+            <span className="text-[10px] font-semibold uppercase leading-snug text-white/90 md:text-base">
               {dept1}
             </span>
-            <span className="text-sm font-semibold uppercase leading-snug text-white/90 md:text-base">
+            <span className="text-[10px] font-semibold uppercase leading-snug text-white/90 md:text-base">
               {dept2}
             </span>
           </div>

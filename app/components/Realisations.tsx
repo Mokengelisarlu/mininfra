@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import ScrollReveal from "./ScrollReveal";
 
 interface Project {
   _id: string;
@@ -108,45 +109,48 @@ export default function RealisationsProjets({ projects }: Props) {
   };
 
   return (
-    <section id="notre-bilan" className="bg-canvas-green py-20 md:py-28 lg:py-32 px-4 overflow-hidden">
+    <section id="notre-bilan" className="bg-canvas-green py-20 md:py-28 lg:py-32 px-4 overflow-hidden snap-start">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col lg:flex-row gap-12 lg:items-center">
           <div className="lg:w-1/3 space-y-6">
-            <span className="inline-block rounded-full bg-green/10 px-4 py-1.5 typography-caption-sm font-bold uppercase tracking-widest text-green">
-              Notre Bilan
-            </span>
-            <h2 className="typography-display-lg text-on-dark leading-[1.1]">
-              Réalisations <br className="hidden lg:block" /> et Projets 2026
-            </h2>
-            <p className="typography-body-md text-body-dark">
-              Des réalisations qui transforment le Haut-Katanga
-            </p>
-            <div className="flex gap-3 pt-4">
-              <button
-                onClick={prev}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline-dark text-on-dark-mute transition-all duration-300 hover:bg-green hover:text-on-dark hover:border-green active:scale-90"
-                aria-label="Projets précédents"
-              >
-                <ChevronLeft size={22} />
-              </button>
-              <button
-                onClick={next}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline-dark text-on-dark-mute transition-all duration-300 hover:bg-green hover:text-on-dark hover:border-green active:scale-90"
-                aria-label="Projets suivants"
-              >
-                <ChevronRight size={22} />
-              </button>
-            </div>
+            <ScrollReveal delay={0}>
+              <span className="inline-block rounded-full bg-green/10 px-4 py-1.5 typography-caption-sm font-bold uppercase tracking-widest text-green">
+                Notre Bilan
+              </span>
+              <h2 className="typography-display-lg text-on-dark leading-[1.1]">
+                Réalisations <br className="hidden lg:block" /> et Projets 2026
+              </h2>
+              <p className="typography-body-md text-body-dark">
+                Des réalisations qui transforment le Haut-Katanga
+              </p>
+              <div className="flex gap-3 pt-4">
+                <button
+                  onClick={prev}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline-dark text-on-dark-mute transition-all duration-300 hover:bg-green hover:text-on-dark hover:border-green active:scale-90"
+                  aria-label="Projets précédents"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  onClick={next}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline-dark text-on-dark-mute transition-all duration-300 hover:bg-green hover:text-on-dark hover:border-green active:scale-90"
+                  aria-label="Projets suivants"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </div>
+            </ScrollReveal>
           </div>
 
           <div className="lg:w-2/3 w-full">
-            <div
-              className="overflow-hidden rounded-xl"
-              onMouseEnter={() => setIsHovered(true)}
-              onMouseLeave={() => setIsHovered(false)}
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-            >
+            <ScrollReveal delay={200}>
+              <div
+                className="overflow-hidden rounded-xl"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+              >
               <div
                 ref={sliderRef}
                 className="flex gap-5 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
@@ -156,6 +160,7 @@ export default function RealisationsProjets({ projects }: Props) {
                 ))}
               </div>
             </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

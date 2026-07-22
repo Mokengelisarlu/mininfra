@@ -7,8 +7,8 @@ interface Props {
 
 export default function FeaturedVideo({ youtubeUrl, title }: Props) {
   return (
-    <article className="relative h-full w-full overflow-hidden rounded-xl shadow-md">
-      <div className="relative h-full w-full">
+    <article className="relative w-full overflow-hidden rounded-xl shadow-md">
+      <div className="relative aspect-video w-full">
         <iframe
           src={youtubeUrl}
           title={title}
